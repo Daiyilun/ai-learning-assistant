@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习进度 - AI 编程学习助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-bold">AI 编程学习助手</h1>
+                <div class="space-x-4">
+                    <a href="/" class="px-3 py-2 rounded hover:bg-blue-700">代码解释</a>
+                    <a href="/practice" class="px-3 py-2 rounded hover:bg-blue-700">练习题</a>
+                    <a href="/progress" class="px-3 py-2 rounded hover:bg-blue-700">学习进度</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold mb-2 text-gray-800">学习进度</h2>
+            <p class="text-gray-600 mb-6">查看你的学习历史和统计</p>
+
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-blue-600" id="total-count">0</div>
+                    <div class="text-sm text-gray-500 mt-1">代码解释次数</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-green-600" id="today-count">0</div>
+                    <div class="text-sm text-gray-500 mt-1">今日学习</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-3xl font-bold text-purple-600" id="streak-count">1</div>
+                    <div class="text-sm text-gray-500 mt-1">连续学习天数</div>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">学习历史</h3>
+                <button
+                    onclick="clearHistory()"
+                    class="text-sm text-red-600 hover:text-red-800"
+                >
+                    清空历史
+                </button>
+            </div>
+
+            <!-- 历史列表 -->
+            <div class="bg-white rounded-lg shadow-md">
+                {% if history %}
+                    <div class="divide-y divide-gray-200" id="history-list">
+                        {% for item in history|reverse %}
+                        <div class="p-4 hover:bg-gray-50">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="px-2 py-1 text-xs font-medium text-blue-700 bg-blue-100 rounded">
+                                            {{ item.language }}
+                                        </span>
+                                        <span class="text-xs text-gray-400">
+                                            {{ item.timestamp[:10] }} {{ item.timestamp[11:16] }}
+                                        </span>
+                                    </div>
+                                    <pre class="text-sm text-gray-700 bg-gray-50 p-2 rounded mt-2 overflow-x-auto"><code>{{ item.code[:100] }}{% if item.code|length > 100 %}...{% endif %}</code></pre>
+                                    <div class="mt-2 text-sm text-gray-600">
+                                        <details>
+                                            <summary class="cursor-pointer text-blue-600 hover:text-blue-800">查看解释</summary>
+                                            <div class="mt-2 p-3 bg-gray-50 rounded whitespace-pre-wrap">{{ item.explanation }}</div>
+                                        </details>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-8 text-center text-gray-500">
+                        <p>暂无学习记录</p>
+                        <p class="text-sm mt-2">去代码解释页面试试吧！</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 统计数量
+        const historyItems = document.querySelectorAll('#history-list > div');
+        document.getElementById('total-count').textContent = historyItems.length;
+
+        // 计算今日学习数
+        const today = new Date().toISOString().split('T')[0];
+        let todayCount = 0;
+        historyItems.forEach(item => {
+            const timestamp = item.querySelector('.text-xs.text-gray-400')?.textContent?.trim();
+            if (timestamp && timestamp.startsWith(today)) {
+                todayCount++;
+            }
+        });
+        document.getElementById('today-count').textContent = todayCount;
+
+        // 清空历史
+        function clearHistory() {
+            if (confirm('确定要清空所有学习历史吗？此操作不可恢复。')) {
+                fetch('/api/history', { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert(data.message);
+                        location.reload();
+                    })
+                    .catch(error => {
+                        alert('清空失败: ' + error);
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

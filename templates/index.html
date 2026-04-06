@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 编程学习助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-bold">AI 编程学习助手</h1>
+                <div class="space-x-4">
+                    <a href="/" class="px-3 py-2 rounded hover:bg-blue-700">代码解释</a>
+                    <a href="/practice" class="px-3 py-2 rounded hover:bg-blue-700">练习题</a>
+                    <a href="/progress" class="px-3 py-2 rounded hover:bg-blue-700">学习进度</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold mb-2 text-gray-800">代码解释器</h2>
+            <p class="text-gray-600 mb-6">粘贴你的代码，AI 会为你逐行解释</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 输入区 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">编程语言</label>
+                        <select id="language" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="go">Go</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">你的代码</label>
+                        <textarea
+                            id="code-input"
+                            class="w-full h-64 border border-gray-300 rounded-md px-3 py-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="在此粘贴你的代码..."
+                        ></textarea>
+                    </div>
+
+                    <button
+                        id="explain-btn"
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors"
+                    >
+                        解释代码
+                    </button>
+                </div>
+
+                <!-- 输出区 -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <label class="block text-sm font-medium text-gray-700">AI 解释</label>
+                        <span id="loading" class="hidden text-sm text-blue-600">正在解释...</span>
+                    </div>
+
+                    <div
+                        id="explanation-output"
+                        class="w-full h-80 border border-gray-300 rounded-md px-3 py-2 overflow-y-auto bg-gray-50"
+                    >
+                        <p class="text-gray-400 text-sm">解释结果将显示在这里...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用提示 -->
+            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 class="font-semibold text-blue-800 mb-2">使用提示</h3>
+                <ul class="text-sm text-blue-700 space-y-1 list-disc list-inside">
+                    <li>选择正确的编程语言，帮助 AI 更准确地解释</li>
+                    <li>代码越简洁，解释越容易理解</li>
+                    <li>如果没有配置 API Key，将使用 Mock 模式（模拟解释）</li>
+                    <li>所有解释会自动保存到学习历史中</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

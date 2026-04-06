@@ -1,0 +1,111 @@
+/* AI Learning Assistant - 自定义样式 */
+
+/* 代码显示优化 */
+pre code {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    line-height: 1.5;
+}
+
+/* Markdown 样式（用于 AI 解释输出） */
+#explanation-output h1,
+#explanation-output h2,
+#explanation-output h3 {
+    font-weight: bold;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+#explanation-output h1 { font-size: 1.5em; }
+#explanation-output h2 { font-size: 1.3em; }
+#explanation-output h3 { font-size: 1.1em; }
+
+#explanation-output p {
+    margin-bottom: 0.75em;
+    line-height: 1.6;
+}
+
+#explanation-output ul,
+#explanation-output ol {
+    margin-left: 1.5em;
+    margin-bottom: 0.75em;
+}
+
+#explanation-output li {
+    margin-bottom: 0.25em;
+}
+
+#explanation-output code {
+    background-color: #f3f4f6;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+#explanation-output pre {
+    background-color: #f3f4f6;
+    padding: 1em;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin-bottom: 0.75em;
+}
+
+#explanation-output pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+#explanation-output blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 1em;
+    margin-left: 0;
+    color: #6b7280;
+}
+
+#explanation-output hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 1em 0;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* 加载动画 */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

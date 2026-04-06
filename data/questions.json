@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "question": "Python 中如何将字符串 '123' 转换为整数？",
+    "answer": "使用 int() 函数：int('123')",
+    "difficulty": "easy",
+    "timestamp": "2024-01-01T00:00:00"
+  },
+  {
+    "id": 2,
+    "question": "写出一段代码，打印 1 到 10 的所有偶数",
+    "answer": "for i in range(2, 11, 2):\n    print(i)",
+    "difficulty": "easy",
+    "timestamp": "2024-01-01T00:00:00"
+  }
+]
